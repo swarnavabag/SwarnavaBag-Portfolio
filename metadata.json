@@ -1,0 +1,6 @@
+{
+  "name": "Monograph — Personal CS Portfolio",
+  "description": "A handcrafted, chapter-driven editorial portfolio for a Computer Science student.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
