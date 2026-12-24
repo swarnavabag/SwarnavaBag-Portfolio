@@ -9,9 +9,6 @@ import {
 
 /**
  * Chapter 04 — Craft (Skills)
- * Dedicated deep teal (#12302F) dark chapter.
- * Single column below 768px with descriptions stacked directly beneath each skill name;
- * hover shifts are gated behind @media (hover: hover) and (pointer: fine).
  */
 export function Skills() {
   const prefersReduced = useReducedMotion();
@@ -74,9 +71,6 @@ export function Skills() {
                 <h3 className="font-mono text-xs tracking-[0.1em] text-[#E8895F]">
                   {group.index}. {group.category}
                 </h3>
-                <span className="font-mono text-[11px] text-[#C8BBA4] tabular-nums shrink-0">
-                  {String(group.items.length).padStart(2, '0')} entries
-                </span>
               </div>
 
               <DrawingRule tone="dark" className="mb-1" />

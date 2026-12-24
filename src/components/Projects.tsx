@@ -25,6 +25,7 @@ function ProjectRow({
   isCompact,
 }: ProjectRowProps) {
   const prefersReduced = useReducedMotion();
+  const hasPlate = Boolean(project.image || project.plateLabel?.trim());
 
   return (
     <motion.article
@@ -142,7 +143,7 @@ function ProjectRow({
                 <div className="hidden lg:block lg:col-span-1" />
 
                 {/* Left: Description & direct links (>= 16px body, 44px tap targets) */}
-                <div className="lg:col-span-5 space-y-5">
+                <div className={`${hasPlate ? 'lg:col-span-5' : 'lg:col-span-9'} space-y-5`}>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.06em] text-[#465450]">
                     <span>{project.category}</span>
                     <span aria-hidden="true">·</span>
@@ -164,6 +165,7 @@ function ProjectRow({
                       <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </a>
 
+                    {project.liveUrl?.trim() && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
@@ -173,49 +175,62 @@ function ProjectRow({
                       <span>Live Preview</span>
                       <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </a>
+                  )}
                   </div>
                 </div>
 
                 {/* Right: Editorial placeholder frame with locked 16:10 aspect-ratio */}
-                <div className="lg:col-span-6 w-full">
-                  <div className="relative aspect-[16/10] w-full border border-[#14201E]/18 bg-[#EFE8DC] monograph-grain p-4 sm:p-7 flex flex-col justify-between">
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[#14201E]/30"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[#14201E]/30"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-[#14201E]/30"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[#14201E]/30"
-                    />
+                {hasPlate && (
+                  <div className="lg:col-span-6 w-full">
+                    <div className="relative aspect-[16/10] w-full border border-[#14201E]/18 bg-[#EFE8DC] monograph-grain overflow-hidden">
+                      {project.image ? (
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div className="h-full w-full p-4 sm:p-7 flex flex-col justify-between">
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[#14201E]/30"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[#14201E]/30"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-[#14201E]/30"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[#14201E]/30"
+                          />
 
-                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] tracking-[0.05em] text-[#465450]">
-                      <span>Plate {project.number}</span>
-                      <span className="tabular-nums">{project.plateDimensions}</span>
-                    </div>
+                          <div className="flex items-center justify-between gap-2 font-mono text-[11px] tracking-[0.05em] text-[#465450]">
+                            <span>Plate {project.number}</span>
+                            <span className="tabular-nums">{project.plateDimensions}</span>
+                          </div>
 
-                    <div className="my-auto py-3 text-center max-w-sm mx-auto space-y-1.5">
-                      <p className="font-display italic text-[clamp(1.05rem,2.4vw,1.25rem)] text-[#14201E]">
-                        {project.title.split('—')[0].trim()}
-                      </p>
-                      <p className="font-mono text-[11px] leading-relaxed text-[#465450] wrap-anywhere">
-                        {project.plateLabel}
-                      </p>
-                    </div>
+                          <div className="my-auto py-3 text-center max-w-sm mx-auto space-y-1.5">
+                            <p className="font-display italic text-[clamp(1.05rem,2.4vw,1.25rem)] text-[#14201E]">
+                              {project.title.split('—')[0].trim()}
+                            </p>
+                            <p className="font-mono text-[11px] leading-relaxed text-[#465450] wrap-anywhere">
+                              {project.plateLabel}
+                            </p>
+                          </div>
 
-                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] tracking-[0.04em] text-[#465450]">
-                      <span className="truncate">[FILL LATER — Preview Frame]</span>
-                      <span className="shrink-0 tabular-nums">{project.year}</span>
+                          <div className="flex items-center justify-between gap-2 font-mono text-[11px] tracking-[0.04em] text-[#465450]">
+                            <span className="shrink-0 tabular-nums">{project.year}</span>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
-                </div>
+                )}
               </div>
             </motion.div>
           )}
@@ -227,10 +242,9 @@ function ProjectRow({
 
 /**
  * Chapter 05 — Work (Projects)
- * Large editorial rows with touch-friendly tap expansion, hover-gated pointer shifts,
- * and strict aspect-ratio preview frames.
  */
 export function Projects() {
+  const prefersReduced = useReducedMotion();
   const isCompact = useIsCompactViewport();
   const { projects } = PORTFOLIO_DATA;
   const [expandedId, setExpandedId] = useState<string | null>(
@@ -244,18 +258,29 @@ export function Projects() {
       className="bg-[#EFE8DC] text-[#14201E] chapter-section-pad"
     >
       <div className="monograph-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-end mb-10 md:mb-16">
-          <div className="lg:col-span-8">
-            <ChapterHeader
-              numeral="05"
-              label="Work"
-              headingStart={projects.headingStart}
-              headingEmphasis={projects.headingEmphasis}
-              headingEnd={projects.headingEnd}
-              tone="light"
-              compact
-            />
-          </div>
+        <div className="mb-10 md:mb-16 space-y-6">
+          <ChapterHeader
+            numeral="05"
+            label="Work"
+            headingStart={projects.headingStart}
+            headingEmphasis={projects.headingEmphasis}
+            headingEnd={projects.headingEnd}
+            tone="light"
+          />
+
+          <motion.p
+            initial={
+              prefersReduced
+                ? { opacity: 0 }
+                : { opacity: 0, y: isCompact ? 10 : 16 }
+            }
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: isCompact ? 0.55 : 0.7, ease: EDITORIAL_EASE }}
+            className="max-w-2xl text-base md:text-[15px] leading-[1.75] text-[#465450]"
+          >
+            {projects.intro}
+          </motion.p>
         </div>
 
         <div>

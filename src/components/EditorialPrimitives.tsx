@@ -1,12 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react';
 export const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-/**
- * Lightweight breakpoint listener for < 768px (zero scroll-loop work).
- * Used to reduce parallax travel by ~40% and shorten reveal offsets on phones.
- */
 export function useIsCompactViewport(): boolean {
   const [isCompact, setIsCompact] = useState(false);
 
@@ -27,9 +21,6 @@ interface DrawingRuleProps {
   delay?: number;
 }
 
-/**
- * 1px architectural divider line that draws itself from left to right on view.
- */
 export function DrawingRule({
   className = '',
   tone = 'light',
@@ -48,7 +39,7 @@ export function DrawingRule({
       aria-hidden="true"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.7, delay, ease: EDITORIAL_EASE }}
       className={`h-px w-full origin-left ${colorClass} ${className}`}
     />
@@ -73,16 +64,18 @@ export function MaskedReveal({
   className = '',
   immediate = false,
 }: MaskedRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
   const isCompact = useIsCompactViewport();
+  const isInView = useInView(ref, { once: true, amount: 0.15 });
+  const shouldReveal = immediate || isInView;
 
   if (prefersReduced) {
     return (
       <motion.div
+        ref={ref}
         initial={{ opacity: 0 }}
-        animate={immediate ? { opacity: 1 } : undefined}
-        whileInView={immediate ? undefined : { opacity: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
+        animate={shouldReveal ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.45, delay }}
         className={className}
       >
@@ -92,13 +85,19 @@ export function MaskedReveal({
   }
 
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div ref={ref} className={`overflow-hidden ${className}`}>
       <motion.div
         initial={{ y: isCompact ? '65%' : '100%', opacity: 0 }}
-        animate={immediate ? { y: '0%', opacity: 1 } : undefined}
-        whileInView={immediate ? undefined : { y: '0%', opacity: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: isCompact ? 0.55 : duration, delay, ease: EDITORIAL_EASE }}
+        animate={
+          shouldReveal
+            ? { y: '0%', opacity: 1 }
+            : { y: isCompact ? '65%' : '100%', opacity: 0 }
+        }
+        transition={{
+          duration: isCompact ? 0.55 : duration,
+          delay,
+          ease: EDITORIAL_EASE,
+        }}
       >
         {children}
       </motion.div>
@@ -148,13 +147,13 @@ export function ChapterHeader({
   const isDark = tone === 'dark';
   const labelColor = isDark ? 'text-[#E4DAC8]' : 'text-[#465450]';
   const accentColor = isDark ? 'text-[#E8895F]' : 'text-[#B5532F]';
-  const headingColor = isDark ? 'text-[#F7F1E6]' : 'text-[#14201E]';
+  const headingColor = tone === 'dark' ? 'text-[#F7F1E6]' : 'text-[#14201E]';
   const numeralColor = isDark ? 'text-[#B8A88F]' : 'text-[#B5532F]';
 
   return (
     <div
       ref={headerRef}
-      className={compact ? 'mb-3 sm:mb-4' : 'mb-5 sm:mb-7 md:mb-9'}
+      className={compact ? 'mb-6 sm:mb-8' : 'mb-8 sm:mb-10 md:mb-14'}
     >
       <div className="flex items-end justify-between gap-4 mb-4 sm:mb-5">
         <div className="flex items-center gap-2.5 sm:gap-3 font-mono text-xs tracking-[0.08em] min-w-0">
@@ -176,7 +175,7 @@ export function ChapterHeader({
 
       <DrawingRule
         tone={tone}
-        className={compact ? 'mb-2 sm:mb-3' : 'mb-4 sm:mb-5 md:mb-6'}
+        className={compact ? 'mb-5 sm:mb-6' : 'mb-6 sm:mb-8 md:mb-10'}
       />
 
       <MaskedReveal duration={0.7}>

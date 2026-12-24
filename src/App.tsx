@@ -1,12 +1,3 @@
-/**
- * ============================================================================
- * PERSONAL PORTFOLIO MONOGRAPH — "A JOURNEY, TOLD IN CHAPTERS"
- * ============================================================================
- * To edit your name, bio, education, skills, projects, email, or links,
- * open `src/data/portfolio.ts` and search for `[FILL LATER]`.
- * Every editable string lives inside `PORTFOLIO_DATA` in that single file.
- */
-
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import {

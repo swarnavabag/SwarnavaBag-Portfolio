@@ -1,12 +1,3 @@
-/**
- * ============================================================================
- * PORTFOLIO CONTENT CONFIGURATION — EDIT ALL TEXT & LINKS HERE
- * ============================================================================
- * Every editable field in the site lives inside `PORTFOLIO_DATA` below.
- * Search for `[FILL LATER]` to quickly find every placeholder to customize
- * without touching any layout or animation components.
- */
-
 export interface ChapterMeta {
   id: string;
   numeral: string;
@@ -51,6 +42,7 @@ export interface ProjectEntry {
   stack: string[];
   plateLabel: string;
   plateDimensions: string;
+  image?: string;
   githubUrl: string;
   liveUrl: string;
 }
@@ -63,23 +55,13 @@ export interface SocialLink {
 }
 
 export const PORTFOLIO_DATA = {
-  // [FILL LATER] Your monogram/initials shown in the top bar and footer
   initials: 'S.B.',
-
-  // [FILL LATER] Your full name split into two display lines for the hero reveal
   nameLines: ['Swarnava', 'Bag'] as [string, string],
-
-  // [FILL LATER] Full name for alt text, copyright, and accessibility labels
   fullName: 'Swarnava Bag',
-
-  // [FILL LATER] One-line role subtitle in the hero
   role: 'Computer Science Student',
-
-  // [FILL LATER] Short editorial intro in Chapter 01 (2–3 concise sentences)
   heroIntro:
-    'Studying the architecture of software systems, algorithms, and quiet human interfaces. Drawn to work where mathematical clarity meets thoughtful craft.',
+    '',
 
-  // [FILL LATER] Scroll invitation cue at the bottom of the hero
   scrollCue: 'Scroll to begin',
 
   // Transparent-background PNG cutouts — provided local assets only
@@ -89,7 +71,6 @@ export const PORTFOLIO_DATA = {
       src: `${import.meta.env.BASE_URL}assets/pic-1.png`,
       width: 1257,
       height: 1500,
-      // [FILL LATER] Update alt text if you replace your portrait cutout
       alt: 'Picture 1',
     },
     // Cutout B: softly lit subject cutout, looking to the left
@@ -97,7 +78,6 @@ export const PORTFOLIO_DATA = {
       src: `${import.meta.env.BASE_URL}assets/pic-2.png`,
       width: 1176,
       height: 1500,
-      // [FILL LATER] Update alt text if you replace your portrait cutout
       alt: 'Picture 2',
     },
   },
@@ -114,16 +94,13 @@ export const PORTFOLIO_DATA = {
 
   // Chapter 02 — About / Foundation
   about: {
-    // [FILL LATER] Editorial heading — `emphasis` is set in Newsreader italic
     headingStart: 'Built slowly, from',
     headingEmphasis: 'first principles',
     headingEnd: 'upward.',
-    // [FILL LATER] Short bio paragraphs (2–3 crisp paragraphs work best)
     bio: [
       'I am a Computer Science undergraduate exploring how resilient systems and expressive interfaces are constructed. Most of my days move between low-level fundamentals, clean web engineering, and long walks with a notebook.',
       'Whether designing a compiler pass, structuring a database schema, or pacing the typography on a screen, I care about restraint—removing everything unnecessary until the core idea holds on its own.',
     ],
-    // [FILL LATER] Key facts displayed in mono metadata rows
     facts: [
       { label: 'Location', value: 'Kolkata, India' },
       { label: 'Focus', value: 'Systems, Full-Stack & Design Engineering' },
@@ -137,7 +114,6 @@ export const PORTFOLIO_DATA = {
     headingStart: 'A formal',
     headingEmphasis: 'grounding',
     headingEnd: 'in computation.',
-    // [FILL LATER] Replace with your actual university, coursework, and milestones
     entries: [
       {
         id: 'edu-1',
@@ -173,7 +149,6 @@ export const PORTFOLIO_DATA = {
     headingEnd: 'and how they fit together.',
     intro:
       'An index of languages, frameworks, and foundational ideas I reach for regularly—organized as a working table of contents rather than arbitrary percentages.',
-    // [FILL LATER] Customize each category and item below
     groups: [
       {
         index: 'I',
@@ -191,7 +166,7 @@ export const PORTFOLIO_DATA = {
         category: 'Frameworks',
         items: [
           { name: 'React & Vite', detail: 'Composable interfaces & motion choreography' },
-          { name: 'Next.js [FILL LATER]', detail: 'Server rendering & full-stack routing' },
+          { name: 'Next.js', detail: 'Server rendering & full-stack routing' },
           { name: 'Node.js & Express', detail: 'REST APIs, middleware, lightweight servers' },
           { name: 'Tailwind CSS', detail: 'Design tokens & editorial layout grids' },
         ],
@@ -222,78 +197,44 @@ export const PORTFOLIO_DATA = {
     headingEnd: 'and studies.',
     intro:
       'A curated ledger of projects built across coursework and quiet weekends. Select any row to inspect its architecture note and preview plate.',
-    // [FILL LATER] Replace with your 3–4 strongest projects and real GitHub/Live links
     items: [
       {
         id: 'proj-01',
         number: '01',
-        title: 'Katha — Minimalist Key-Value Storage Engine',
+        title: 'Face Recognition — PyTorch based face recognition system',
         year: '2026',
-        category: 'Systems Engineering',
+        category: 'Machine Learning / Computer Vision',
         summary:
-          'An append-only log-structured storage engine written from scratch with write-ahead logging, segmented compaction, and an interactive inspection CLI. [FILL LATER]',
-        stack: ['C++20', 'LSM-Tree', 'POSIX I/O', 'CMake'],
-        plateLabel: 'Figure 01 — Replace with architecture diagram or terminal capture',
-        plateDimensions: '16 : 10 Plate',
-        githubUrl: 'https://github.com/your-username/katha-kv',
-        liveUrl: 'https://example.com/katha-notes',
+          'A PyTorch face recognition system using a custom ResNet-style CNN with ArcFace loss to generate 512-dimensional embeddings for similarity-based face verification. Trained on a subset of VGGFace2, it includes preprocessing, training and evaluation workflows, reaching 84.92% verification accuracy.',
+        stack: ['Python', 'PyTorch', 'OpenCV', 'NumPy', 'Jupyter Notebook'],
+        githubUrl: 'https://github.com/swarnavabag/FaceRecognition-CNN',
       },
       {
         id: 'proj-02',
         number: '02',
-        title: 'Folio — Collaborative Academic Paper Annotator',
-        year: '2025',
-        category: 'Full-Stack Web',
+        title: 'Atlas 0f Code — Official Webpage of RKMRC CS Depertment Club',
+        year: '2026',
+        category: 'Web Development',
         summary:
-          'A calm reading room for computer science study groups to highlight PDFs, anchor margin notes to citations, and export structured Markdown digests. [FILL LATER]',
-        stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
+          'Atlas of Code is the official website of the Computer Science Club at Ramakrishna Mission Residential College (Autonomous), Narendrapur, showcasing its Competitive Programming and Software Development wings. Built with React, TypeScript, Vite, Tailwind CSS, Three.js and Framer Motion, it reflects the focus of the club on collaborative learning and real-world building.',
+        stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Three.js', 'Framer Motion'],
         plateLabel: 'Figure 02 — Replace with application interface screenshot',
         plateDimensions: '16 : 10 Plate',
-        githubUrl: 'https://github.com/your-username/folio-reader',
-        liveUrl: 'https://example.com/folio-live',
-      },
-      {
-        id: 'proj-03',
-        number: '03',
-        title: 'Sutra — Deterministic Graph Algorithm Atlas',
-        year: '2025',
-        category: 'Algorithms & Visualisation',
-        summary:
-          'An interactive monograph explaining shortest-path and minimum spanning tree algorithms step-by-step with clean SVG stepping, cost tables, and invariant proofs. [FILL LATER]',
-        stack: ['TypeScript', 'React', 'SVG Geometry', 'Tailwind CSS'],
-        plateLabel: 'Figure 03 — Replace with graph stepping preview frame',
-        plateDimensions: '16 : 10 Plate',
-        githubUrl: 'https://github.com/your-username/sutra-atlas',
-        liveUrl: 'https://example.com/sutra-atlas',
-      },
-      {
-        id: 'proj-04',
-        number: '04',
-        title: 'Vayu — Lightweight HTTP/1.1 Server & Load Inspector',
-        year: '2024',
-        category: 'Networking',
-        summary:
-          'A single-dependency HTTP server built directly over non-blocking sockets to understand connection pooling, header parsing, and tail latency under load. [FILL LATER]',
-        stack: ['C', 'TCP Sockets', 'epoll', 'Python'],
-        plateLabel: 'Figure 04 — Replace with benchmark chart or latency trace',
-        plateDimensions: '16 : 10 Plate',
-        githubUrl: 'https://github.com/your-username/vayu-http',
-        liveUrl: 'https://example.com/vayu-writeup',
+        image: `${import.meta.env.BASE_URL}assets/Atlas0fCode.png`,
+        githubUrl: 'https://github.com/Atlas-0f-Code-RKMRC/The-Club-Atlas-0f-Code',
+        liveUrl: 'https://the-club-atlas-0f-code.vercel.app/',
       },
     ] as ProjectEntry[],
   },
 
   // Chapter 06 — Contact / Next
   contact: {
-    // [FILL LATER] Large display invitation line
     invitationStart: 'Always open to thoughtful problems, honest craft, and the',
     invitationEmphasis: 'next conversation.',
     subnote:
       'Whether you are hiring for an engineering internship, collaborating on an open-source tool, or simply want to exchange notes on systems and design—my inbox is open.',
-    // [FILL LATER] Replace with your actual email address
     email1: 'swarnava.bag@outlook.com',
     email2: 'bagswarnava3@gmail.com',
-    // [FILL LATER] Replace with your real profile URLs and hosted resume PDF path
     resumeLabel: 'Download Curriculum Vitae (PDF)',
     resumeUrl: '#resume-placeholder',
     socials: [
@@ -311,12 +252,11 @@ export const PORTFOLIO_DATA = {
       },
       {
         label: 'Resume',
-        handle: 'Curriculum Vitae — Updated 2026 [FILL LATER]',
+        handle: 'Curriculum Vitae — Updated 2026 [Not Availavable Right Now]',
         href: '#resume-placeholder',
         external: false,
       },
     ] as SocialLink[],
-    // [FILL LATER] Quiet editorial colophon in footer
     colophon: 'Set in Newsreader, Schibsted Grotesk, and DM Mono.',
     year: '2026',
   },
