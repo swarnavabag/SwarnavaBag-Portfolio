@@ -86,7 +86,7 @@ export const PORTFOLIO_DATA = {
   photos: {
     // Cutout A: dramatic side-lit subject cutout, looking up and to the right
     opening: {
-      src: 'public/assets/pic-1.png',
+      src: `${import.meta.env.BASE_URL}assets/pic-1.png`,
       width: 1257,
       height: 1500,
       // [FILL LATER] Update alt text if you replace your portrait cutout
@@ -94,7 +94,7 @@ export const PORTFOLIO_DATA = {
     },
     // Cutout B: softly lit subject cutout, looking to the left
     foundation: {
-      src: 'public/assets/pic-2.png',
+      src: `${import.meta.env.BASE_URL}assets/pic-2.png`,
       width: 1176,
       height: 1500,
       // [FILL LATER] Update alt text if you replace your portrait cutout
